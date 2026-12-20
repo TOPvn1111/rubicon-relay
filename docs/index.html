@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rubicon Relay — Verifiable quests on Rome</title>
+<meta name="description" content="Verifiable EVM and Solana quests that help Arena apps earn their first users.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#0b0620;color:#f4f0ff}
+.wrap{max-width:1080px;margin:auto;padding:28px 20px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:14px;font-size:24px}
+.logo{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:grid;place-items:center;font-size:28px;box-shadow:0 12px 40px #7c3aed66}
+a{color:#c4b5fd}.hero{padding:72px 0 40px;text-align:center}
+h1{font-size:64px;line-height:1.02;margin:18px 0}.sub{font-family:system-ui;font-size:20px;color:#ddd6fe;max-width:760px;margin:auto}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px;font-family:system-ui}
+.badge{border:1px solid #8b5cf6;border-radius:999px;padding:7px 14px;background:#2e1065}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
+.card{background:#171036;border:1px solid #4c1d95;border-radius:22px;padding:24px;font-family:system-ui;line-height:1.55}
+.card h2{font-family:Georgia;margin-top:0}.btn{display:inline-block;background:#7c3aed;color:white;padding:13px 22px;border-radius:999px;text-decoration:none;font-family:system-ui;font-weight:700;border:0;cursor:pointer}
+.btn.alt{background:transparent;border:1px solid #8b5cf6;color:#ddd6fe}code{color:#67e8f9;word-break:break-all}
+.river{height:10px;border-radius:99px;background:linear-gradient(90deg,#7c3aed,#06b6d4,#34d399);margin:34px 0}
+footer{text-align:center;color:#a78bfa;font-family:system-ui;margin-top:44px}
+</style></head><body><div class="wrap">
+<nav><div class="brand"><div class="logo">RR</div><b>Rubicon Relay</b></div><div><a href="https://arena.mainnet.romeprotocol.xyz/apps/rubicon-relay">Arena</a> · <a href="https://github.com/TOPvn1111/rubicon-relay">GitHub</a> · <a href="https://x.com/SeimokuZ">X</a></div></nav>
+<section class="hero"><div class="badge">Rome Arena · Builder + Ambassador · 100 Laurels</div>
+<h1>Cross the Rubicon.<br>Earn your first users.</h1>
+<p class="sub">Verifiable EVM and Solana quests that help Arena apps earn their first users — non-custodial, anti-Sybil by design, with public on-chain results.</p>
+<div class="badges"><span class="badge">EVM + Solana</span><span class="badge">Non-custodial</span><span class="badge">One completion per wallet</span><span class="badge">Public proof</span></div>
+<p><a class="btn" href="https://explorer.hadrian.testnet.romeprotocol.xyz/address/0x7fd9c7df675fb39d499dfbd58c17a7153f860ec0">View live testnet contract</a> <button class="btn alt" onclick="downloadLogo()">Download logo PNG</button></p></section>
+<div class="river"></div>
+<section class="grid">
+<div class="card"><h2>1 · Create a quest</h2><p>Arena apps call <code>createQuest(questId, metadataURI)</code>. The quest, creator and public rules are recorded on Rome.</p></div>
+<div class="card"><h2>2 · Complete from your wallet</h2><p>Users call <code>completeQuest(questId, proofHash)</code> from their own EVM or Solana wallet. No custody, no pooled funds.</p></div>
+<div class="card"><h2>3 · Verify in public</h2><p>Anyone can check <code>hasCompleted(questId, wallet)</code>, completion counts and events on the Rome explorer.</p></div>
+</section>
+<section class="grid">
+<div class="card"><h2>Hadrian testnet</h2><p>Chain <b>200010</b><br>Contract<br><code>0x7fd9c7df675fb39d499dfbd58c17a7153f860ec0</code></p><p id="live">Checking live contract…</p></div>
+<div class="card"><h2>First quest</h2><p>Quest <code>…0001</code> was created and completed end-to-end on Hadrian. Both transactions are public on the contract explorer page.</p><p><a href="https://explorer.hadrian.testnet.romeprotocol.xyz/tx/0xf710a82da0e8f9ef80eae1a9e73bb9c4ba472ceb183e8ed70124d89864f817f4">Deploy transaction</a></p></div>
+<div class="card"><h2>Roadmap</h2><p>Registered ✓ · Planned ✓ · Built on testnet ✓ · Used on testnet ✓<br>Next: live on Rubicon mainnet infrastructure, then first Rubicon infra users.</p></div>
+</section>
+<footer>Rubicon Relay by Nguyen — testnet tokens have no real value. Always check network and contract address before signing.</footer></div>
+<script>
+async function rpc(method,params){const r=await fetch('https://hadrian.testnet.romeprotocol.xyz/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});return (await r.json()).result}
+(async()=>{try{const b=await rpc('eth_blockNumber',[]);document.getElementById('live').textContent='Live on Hadrian · latest block '+parseInt(b,16).toLocaleString()}catch(e){document.getElementById('live').textContent='Hadrian RPC check unavailable right now.'}})();
+function downloadLogo(){const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,1024,1024);g.addColorStop(0,'#7c3aed');g.addColorStop(.55,'#4f46e5');g.addColorStop(1,'#06b6d4');x.fillStyle=g;x.beginPath();x.roundRect(32,32,960,960,220);x.fill();x.strokeStyle='#ffffff88';x.lineWidth=18;x.beginPath();x.moveTo(150,720);x.bezierCurveTo(360,560,520,850,730,650);x.bezierCurveTo(820,565,880,610,920,560);x.stroke();x.fillStyle='white';x.font='bold 430px Georgia';x.textAlign='center';x.fillText('RR',512,560);const a=document.createElement('a');a.download='rubicon-relay-logo.png';a.href=c.toDataURL('image/png');a.click()}
+</script></body></html>
